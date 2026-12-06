@@ -1,0 +1,22 @@
+{
+  "name": "meridian-expenses-express",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-only Meridian Expenses software assurance lab",
+  "main": "server.js",
+  "scripts": {
+    "seed": "node seed.js",
+    "start": "node server.js",
+    "test": "node --test tests/policy.test.js tests/gate.test.js tests/http.test.js",
+    "test:unit": "node --test tests/policy.test.js tests/gate.test.js",
+    "test:http": "node --test tests/http.test.js",
+    "demonstrate": "node scripts/demonstrate.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cookie-parser": "^1.4.6",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

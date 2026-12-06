@@ -1,0 +1,71 @@
+name: Meridian security assurance
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  security:
+    name: security-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Initialise reports
+        run: mkdir -p reports
+      - name: SAST (Semgrep)
+        if: always()
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.120.1 semgrep scan --strict --metrics=off --config security/semgrep.yml --json --output reports/sast.json server.js seed.js security-policy.js
+          node scripts/gate.js sast reports/sast.json
+      - name: SCA (npm audit)
+        if: always()
+        run: |
+          set -euo pipefail
+          rc=0
+          npm audit --package-lock-only --audit-level=high --json > reports/sca.json || rc=$?
+          node scripts/gate.js sca reports/sca.json
+          if [ "$rc" -ne 0 ]; then exit "$rc"; fi
+      - name: Secret detection (Gitleaks history)
+        if: always()
+        run: |
+          set -euo pipefail
+          image=ghcr.io/gitleaks/gitleaks:v8.24.2
+          # Git history before install; current working tree includes source and config.
+          docker run --rm -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo -v "$PWD:/repo" "$image" git /repo --config /repo/.gitleaks.toml --redact=100 --exit-code 1 --report-format json --report-path /repo/reports/secrets-history.json
+      - name: Secret detection (Gitleaks tree)
+        if: always()
+        run: |
+          set -euo pipefail
+          image=ghcr.io/gitleaks/gitleaks:v8.24.2
+          docker run --rm -v "$PWD:/repo" "$image" dir /repo --config /repo/.gitleaks.toml --redact=100 --exit-code 1 --report-format json --report-path /repo/reports/secrets-tree.json
+      - name: Install locked dependencies
+        if: always()
+        run: npm ci --no-audit --fund=false
+      - name: Application security regression tests
+        if: always()
+        run: |
+          set -o pipefail
+          npm test | tee reports/tests.txt
+      - name: Controlled mutation experiment
+        if: always()
+        run: |
+          set -o pipefail
+          npm run demonstrate | tee reports/mutation.txt
+      - name: Archive evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-evidence
+          path: reports/
+          retention-days: 14

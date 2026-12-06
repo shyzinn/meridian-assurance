@@ -1,0 +1,98 @@
+
+> meridian-expenses-express@1.0.0 test:unit
+> node --test tests/policy.test.js tests/gate.test.js
+
+TAP version 13
+# Subtest: SAST warning is non-blocking
+ok 1 - SAST warning is non-blocking
+  ---
+  duration_ms: 1.100418
+  type: 'test'
+  ...
+# Subtest: SAST high severity blocks
+ok 2 - SAST high severity blocks
+  ---
+  duration_ms: 0.12886
+  type: 'test'
+  ...
+# Subtest: SAST scanner error fails closed
+ok 3 - SAST scanner error fails closed
+  ---
+  duration_ms: 0.230471
+  type: 'test'
+  ...
+# Subtest: SCA moderate warnings and high findings distinguished
+ok 4 - SCA moderate warnings and high findings distinguished
+  ---
+  duration_ms: 0.133637
+  type: 'test'
+  ...
+# Subtest: SCA registry error fails closed
+ok 5 - SCA registry error fails closed
+  ---
+  duration_ms: 0.170532
+  type: 'test'
+  ...
+# Subtest: staff can read own claim
+ok 6 - staff can read own claim
+  ---
+  duration_ms: 0.742969
+  type: 'test'
+  ...
+# Subtest: staff cannot read another claim
+ok 7 - staff cannot read another claim
+  ---
+  duration_ms: 0.274786
+  type: 'test'
+  ...
+# Subtest: finance and admin can read another claim
+ok 8 - finance and admin can read another claim
+  ---
+  duration_ms: 0.111645
+  type: 'test'
+  ...
+# Subtest: anonymous or missing claim denied
+ok 9 - anonymous or missing claim denied
+  ---
+  duration_ms: 0.085527
+  type: 'test'
+  ...
+# Subtest: only admin can administer users
+ok 10 - only admin can administer users
+  ---
+  duration_ms: 0.202099
+  type: 'test'
+  ...
+# Subtest: profile allowlist rejects privilege escalation
+ok 11 - profile allowlist rejects privilege escalation
+  ---
+  duration_ms: 0.60864
+  type: 'test'
+  ...
+# Subtest: empty or non-string name ignored
+ok 12 - empty or non-string name ignored
+  ---
+  duration_ms: 0.968873
+  type: 'test'
+  ...
+# Subtest: valid claim amount accepted
+ok 13 - valid claim amount accepted
+  ---
+  duration_ms: 0.124454
+  type: 'test'
+  ...
+# Subtest: negative, zero, non-finite and blank merchant rejected
+ok 14 - negative, zero, non-finite and blank merchant rejected
+  ---
+  duration_ms: 0.320454
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.838587
