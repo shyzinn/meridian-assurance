@@ -93,39 +93,8 @@ The pipeline includes the following tools and checks:
 | Custom security tests | Detection of application-specific security vulnerabilities. |
 | Security gate | Determines whether the security checks have passed or failed. |
 
-The workflow also supports manual execution and scheduled weekly scans. Security reports are stored as GitHub Actions artifacts for 14 days.
 
-### Setting Up GitHub Actions
-
-1. Create a private GitHub repository.
-2. Upload the project files, including the `.github` directory.
-3. Do not upload `node_modules`, database files, receipts or credentials.
-4. Open the **Actions** tab in GitHub.
-5. Select the **Meridian Security Assurance** workflow.
-6. Review the results of each security check.
-
-To prevent insecure code from being merged, configure branch protection for the `main` branch and require the `security-gate` status check to pass.
-
-Branch protection must be configured separately in GitHub and is not automatically enabled by the workflow.
-
-## 4. Demonstrating a Security Regression
-
-To demonstrate how the pipeline detects a vulnerability:
-
-1. Create a new Git branch.
-2. Modify the `canViewClaim` function to allow staff members to access expense claims belonging to other users.
-3. Commit and push the changes.
-4. Create a pull request.
-5. Check whether the custom security tests detect the unauthorised access.
-6. Capture evidence of the failed pipeline and blocked merge.
-7. Restore the original security check.
-8. Push the corrected code and review the new pipeline results.
-
-The vulnerable version should not be merged into the main branch.
-
-This demonstration shows why custom security tests are important. A business logic vulnerability may not always be detected by standard automated security scanners.
-
-## 5. Application Security Improvements
+## 4. Application Security Improvements
 
 The following security controls are implemented and covered by the application tests:
 
@@ -138,7 +107,7 @@ The following security controls are implemented and covered by the application t
 
 These controls help protect against unauthorised access, privilege escalation and invalid user input.
 
-## 6. Limitations and Future Improvements
+## 5. Limitations and Future Improvements
 
 Although the project includes several security controls, it is not intended to be a production-ready application.
 
@@ -157,7 +126,7 @@ Another limitation is that automated security tools cannot identify every vulner
 
 The original dependency lockfile was retained. This helps ensure consistent installations but does not guarantee that all dependencies are secure.
 
-## 7. Testing Evidence
+## 6. Testing Evidence
 
 Available local testing evidence is stored in the `evidence/` directory.
 
@@ -174,6 +143,6 @@ The HTTP integration tests and external security scanner results still require v
 
 Any use of AI-assisted development should also be documented according to the CCT assessment requirements.
 
-## 8. Disclaimer
+## 7. Disclaimer
 
 This application was created for educational purposes as part of my cybersecurity assessment. It should only be used in a controlled local environment and should not be exposed to the public internet.
