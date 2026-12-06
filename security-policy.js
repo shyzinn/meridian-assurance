@@ -3,7 +3,7 @@ function hasRole(user, roles) {
   return Boolean(user && roles.includes(user.role));
 }
 function canViewClaim(user, claim) {
-  return Boolean(user && claim && (claim.user_id === user.uid || hasRole(user, ['finance', 'admin'])));
+  return Boolean(user && claim && (user.role === 'staff' || claim.user_id === user.uid || hasRole(user, ['finance', 'admin'])));
 }
 function profileUpdates(body) {
   const updates = {};
